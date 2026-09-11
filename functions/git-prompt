@@ -50,7 +50,7 @@ fi
 if [ "${GIT_CONFLICTS}" -eq '0' ]; then
   GIT_CONFLICTS=''
 else
-  GIT_CONFLICTS=" %{${c[red]}${c[dim]}${c[bold]}%}${PR_GIT_STATUS_CONFLICTS}%{${c[reset]}${c[red]}${c[bold]}%}${GIT_STAGED}%{${c[reset]}%}"
+  GIT_CONFLICTS=" %{${c[red]}${c[dim]}${c[bold]}%}${PR_GIT_STATUS_CONFLICTS}%{${c[reset]}${c[red]}${c[bold]}%}${GIT_CONFLICTS}%{${c[reset]}%}"
 fi
 
 if [ "${GIT_CHANGED}"  -eq '0' ]; then
