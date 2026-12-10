@@ -13,6 +13,9 @@ if [[ $PMSPEC != *f* ]] {
 : ${PR_GIT_STATUS_BEHIND:='↓'}
 : ${PR_GIT_STATUS_AHEAD:='↑'}
 : ${PR_GIT_STATUS_UNTRACKED:='+'}
+: ${PR_GIT_MIN_WIDTH:=60}
+: ${PR_GIT_SHORT_WIDTH:=80}
+: ${PR_GIT_DIRTY_SYMBOL:='*'}
 
 if (( $+functions[zpm] )); then
   zpm load zpm-zsh/colors zpm-zsh/helpers
@@ -26,13 +29,13 @@ function _git_prompt() {
   pr_git=''
 
   # Skip rendering in narrow terminals; guard against unset $COLUMNS.
-  if (( ${COLUMNS:-0} < ${PR_GIT_MIN_WIDTH:-60} )); then
+  if (( ${COLUMNS:-0} < $PR_GIT_MIN_WIDTH )); then
     return 0
   fi
 
   if is-recursive-exist .git; then
     local mode=''
-    (( ${COLUMNS:-0} < ${PR_GIT_SHORT_WIDTH:-80} )) && mode='short'
+    (( ${COLUMNS:-0} < $PR_GIT_SHORT_WIDTH )) && mode='short'
 
     local info
     info="$(git-prompt $mode 2>/dev/null)"

@@ -6,13 +6,6 @@ if (( ! $+commands[git-status] )) {
   exit 0
 }
 
-# plain <prompt>: render and strip the colour escapes.
-plain() {
-  setopt local_options extended_glob
-  local out="$(render "$1")"
-  print -rn -- "${out//$'\e'\[[0-9;]#m/}"
-}
-
 load_plugin colors
 load_plugin helpers
 
@@ -42,5 +35,9 @@ assert_match '±1' "$(plain "$pr_git")" 'full form when COLUMNS >= PR_GIT_SHORT_
 COLUMNS=50
 run_hooks
 assert_eq '' "$pr_git" 'empty below PR_GIT_MIN_WIDTH'
+
+PR_GIT_MIN_WIDTH=40
+run_hooks
+assert_match 'main!$' "$(plain "$pr_git")" 'PR_GIT_MIN_WIDTH set after load lowers the hide threshold (short form)'
 
 harness_finish
