@@ -11,7 +11,7 @@ load_plugin helpers
 
 local repo="$(mktemp -d)"
 trap 'command rm -rf "$repo"' EXIT
-git -C "$repo" init -q
+git -C "$repo" init -q -b main
 print changed >| "$repo/file"
 git -C "$repo" add file
 git -C "$repo" -c user.name=t -c user.email=t@t commit -q -m file
@@ -39,5 +39,17 @@ assert_eq '' "$pr_git" 'empty below PR_GIT_MIN_WIDTH'
 PR_GIT_MIN_WIDTH=40
 run_hooks
 assert_match 'main!$' "$(plain "$pr_git")" 'PR_GIT_MIN_WIDTH set after load lowers the hide threshold (short form)'
+
+PR_GIT_DIRTY_SYMBOL='%'
+run_hooks
+assert_match '%$' "$(plain "$pr_git")" 'a literal % in PR_GIT_DIRTY_SYMBOL is shown'
+assert_eq 0 "$(plain "$pr_git" | grep -c '%{')" 'a literal % in PR_GIT_DIRTY_SYMBOL does not open a prompt escape'
+
+COLUMNS=70
+PR_GIT_SHORT_WIDTH=60
+PR_GIT_STATUS_CHANGED='%'
+run_hooks
+assert_match '%1' "$(plain "$pr_git")" 'a literal % in PR_GIT_STATUS_CHANGED is shown'
+assert_eq 0 "$(plain "$pr_git" | grep -c '%{')" 'a literal % in PR_GIT_STATUS_CHANGED does not open a prompt escape'
 
 harness_finish
