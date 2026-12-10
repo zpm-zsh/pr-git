@@ -14,24 +14,29 @@ if [[ $PMSPEC != *f* ]] {
 : ${PR_GIT_STATUS_AHEAD:='↑'}
 : ${PR_GIT_STATUS_UNTRACKED:='+'}
 
+if (( $+functions[zpm] )); then
+  zpm load zpm-zsh/colors zpm-zsh/helpers
+fi
+
 autoload -Uz git-prompt
 
 typeset -g pr_git=''
 
 function _git_prompt() {
+  pr_git=''
+
   # Skip rendering in narrow terminals; guard against unset $COLUMNS.
   if (( ${COLUMNS:-0} < 60 )); then
     return 0
   fi
 
   if is-recursive-exist .git; then
-    if (( ${COLUMNS:-0} < 80 )); then
-      pr_git=" $(git-prompt short 2>/dev/null)"
-    else
-      pr_git=" $(git-prompt 2>/dev/null)"
-    fi
-  else
-    pr_git=""
+    local mode=''
+    (( ${COLUMNS:-0} < 80 )) && mode='short'
+
+    local info
+    info="$(git-prompt $mode 2>/dev/null)"
+    [[ -n $info ]] && pr_git=" $info"
   fi
 }
 

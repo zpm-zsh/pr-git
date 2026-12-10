@@ -11,8 +11,6 @@ PROMPT='$pr_git ...REST OF PROMPT'
 #### Screenshot
 ![Screenshot](./image.png)
 
-This plugin made to be fast. It runs in background and update information only if need.
-
 ## Installation
 
 ### Binary deps
@@ -26,7 +24,7 @@ g++ -Ofast git-status.cpp -o git-status -std=c++14 -Wall -Wextra -Wpedantic -Wsh
 cp git-status ~/.bin # Or copy to another dir from $PATH
 ```
 
-### This plugin depends on [zsh-colors](https://github.com/zpm-zsh/colors).
+### This plugin depends on [zsh-colors](https://github.com/zpm-zsh/colors) and [zsh-helpers](https://github.com/zpm-zsh/helpers).
 
 If you don't use [zpm](https://github.com/zpm-zsh/zpm), install it manually and activate it before this plugin. 
 If you use zpm you don’t need to do anything
