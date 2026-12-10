@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-git",
+  "name": "Git",
+  "description": "Git status: branch, ahead/behind, staged, changed, untracked, conflicts.",
+  "target": "segment",
+  "variable": "pr_git",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors",
+      "zpm-zsh/helpers"
+    ],
+    "commands": [
+      "git-status"
+    ]
+  },
+  "settings": {
+    "PR_GIT_STATUS_CHANGED": {
+      "type": "string",
+      "default": "±",
+      "description": "Symbol before the number of changed files."
+    },
+    "PR_GIT_STATUS_UNTRACKED": {
+      "type": "string",
+      "default": "+",
+      "description": "Symbol before the number of untracked files."
+    },
+    "PR_GIT_STATUS_CONFLICTS": {
+      "type": "string",
+      "default": "≠",
+      "description": "Symbol before the number of conflicted files."
+    },
+    "PR_GIT_STATUS_STAGED": {
+      "type": "string",
+      "default": "→",
+      "description": "Symbol before the number of staged files."
+    },
+    "PR_GIT_STATUS_AHEAD": {
+      "type": "string",
+      "default": "↑",
+      "description": "Symbol before the number of commits ahead of upstream."
+    },
+    "PR_GIT_STATUS_BEHIND": {
+      "type": "string",
+      "default": "↓",
+      "description": "Symbol before the number of commits behind upstream."
+    },
+    "PR_GIT_DIRTY_SYMBOL": {
+      "type": "string",
+      "default": "*",
+      "description": "Dirty mark shown after the branch in the short form."
+    },
+    "PR_GIT_MIN_WIDTH": {
+      "type": "number",
+      "default": 60,
+      "description": "Hide the segment when the terminal is narrower than this many columns."
+    },
+    "PR_GIT_SHORT_WIDTH": {
+      "type": "number",
+      "default": 80,
+      "description": "Show only the branch and a dirty mark when the terminal is narrower than this."
+    }
+  },
+  "width": [
+    {
+      "below": "PR_GIT_MIN_WIDTH",
+      "variant": "hidden"
+    },
+    {
+      "below": "PR_GIT_SHORT_WIDTH",
+      "variant": "short"
+    }
+  ],
+  "variants": [
+    {
+      "id": "clean",
+      "description": "Clean working tree: branch name in yellow.",
+      "sample": [
+        {
+          "text": "main",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dirty",
+      "description": "Changed files: branch turns magenta, the number of changes follows.",
+      "sample": [
+        {
+          "text": "main",
+          "style": [
+            "magenta",
+            "bold"
+          ]
+        },
+        {
+          "text": " {PR_GIT_STATUS_CHANGED}",
+          "style": [
+            "yellow",
+            "dim",
+            "bold"
+          ]
+        },
+        {
+          "text": "3",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "untracked",
+      "description": "Untracked files: the number follows the branch.",
+      "sample": [
+        {
+          "text": "main",
+          "style": [
+            "magenta",
+            "bold"
+          ]
+        },
+        {
+          "text": " {PR_GIT_STATUS_UNTRACKED}",
+          "style": [
+            "springgreen",
+            "dim",
+            "bold"
+          ]
+        },
+        {
+          "text": "2",
+          "style": [
+            "springgreen",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ahead-behind",
+      "description": "Commits ahead of and behind the upstream branch.",
+      "sample": [
+        {
+          "text": "main",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        },
+        {
+          "text": " {PR_GIT_STATUS_AHEAD}",
+          "style": [
+            "blue",
+            "dim",
+            "bold"
+          ]
+        },
+        {
+          "text": "2",
+          "style": [
+            "blue",
+            "bold"
+          ]
+        },
+        {
+          "text": " {PR_GIT_STATUS_BEHIND}",
+          "style": [
+            "blue",
+            "dim",
+            "bold"
+          ]
+        },
+        {
+          "text": "1",
+          "style": [
+            "blue",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conflict",
+      "description": "Merge conflicts: the number of conflicted files in red.",
+      "sample": [
+        {
+          "text": "main",
+          "style": [
+            "magenta",
+            "bold"
+          ]
+        },
+        {
+          "text": " {PR_GIT_STATUS_CONFLICTS}",
+          "style": [
+            "red",
+            "dim",
+            "bold"
+          ]
+        },
+        {
+          "text": "1",
+          "style": [
+            "red",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "description": "Narrow terminal: branch and a dirty mark only.",
+      "sample": [
+        {
+          "text": "main",
+          "style": [
+            "magenta",
+            "bold"
+          ]
+        },
+        {
+          "text": "{PR_GIT_DIRTY_SYMBOL}",
+          "style": [
+            "red",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "Not inside a git repository, or the terminal is too narrow.",
+      "sample": []
+    }
+  ]
+}
