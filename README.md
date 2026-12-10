@@ -11,6 +11,22 @@ PROMPT='$pr_git ...REST OF PROMPT'
 #### Screenshot
 ![Screenshot](./image.png)
 
+## Settings
+
+Set these before the prompt is drawn; they are read on every prompt.
+
+| Variable | Default | Description |
+|---|---|---|
+| `PR_GIT_STATUS_CHANGED` | `±` | Symbol before the number of changed files |
+| `PR_GIT_STATUS_UNTRACKED` | `+` | Symbol before the number of untracked files |
+| `PR_GIT_STATUS_CONFLICTS` | `≠` | Symbol before the number of conflicted files |
+| `PR_GIT_STATUS_STAGED` | `→` | Symbol before the number of staged files |
+| `PR_GIT_STATUS_AHEAD` | `↑` | Symbol before the number of commits ahead |
+| `PR_GIT_STATUS_BEHIND` | `↓` | Symbol before the number of commits behind |
+| `PR_GIT_DIRTY_SYMBOL` | `*` | Dirty mark in the short form |
+| `PR_GIT_MIN_WIDTH` | `60` | Hide the segment below this many columns |
+| `PR_GIT_SHORT_WIDTH` | `80` | Show only the branch and dirty mark below this many columns |
+
 ## Installation
 
 ### Binary deps

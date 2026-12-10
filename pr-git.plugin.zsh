@@ -26,13 +26,13 @@ function _git_prompt() {
   pr_git=''
 
   # Skip rendering in narrow terminals; guard against unset $COLUMNS.
-  if (( ${COLUMNS:-0} < 60 )); then
+  if (( ${COLUMNS:-0} < ${PR_GIT_MIN_WIDTH:-60} )); then
     return 0
   fi
 
   if is-recursive-exist .git; then
     local mode=''
-    (( ${COLUMNS:-0} < 80 )) && mode='short'
+    (( ${COLUMNS:-0} < ${PR_GIT_SHORT_WIDTH:-80} )) && mode='short'
 
     local info
     info="$(git-prompt $mode 2>/dev/null)"

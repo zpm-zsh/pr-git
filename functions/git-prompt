@@ -28,7 +28,7 @@ fi
 if [[ $1 == 'short' ]]; then
   local dirty_mark=''
   if [[ $is_dirty != '0' ]]; then
-    dirty_mark="%{${c[red]}${c[bold]}%}*%{${c[reset]}%}"
+    dirty_mark="%{${c[red]}${c[bold]}%}${PR_GIT_DIRTY_SYMBOL:-*}%{${c[reset]}%}"
   fi
   echo "${GIT_BRANCH}${dirty_mark}"
   return
