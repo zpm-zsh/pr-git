@@ -76,6 +76,9 @@
     {
       "id": "clean",
       "description": "Clean working tree: branch name in yellow.",
+      "when": {
+        "git": "clean"
+      },
       "sample": [
         {
           "text": "main",
@@ -89,6 +92,9 @@
     {
       "id": "dirty",
       "description": "Changed files: branch turns magenta, the number of changes follows.",
+      "when": {
+        "git": "dirty"
+      },
       "sample": [
         {
           "text": "main",
@@ -117,6 +123,9 @@
     {
       "id": "untracked",
       "description": "Untracked files: the number follows the branch.",
+      "when": {
+        "git": "untracked"
+      },
       "sample": [
         {
           "text": "main",
@@ -145,6 +154,9 @@
     {
       "id": "ahead-behind",
       "description": "Commits ahead of and behind the upstream branch.",
+      "when": {
+        "git": "ahead-behind"
+      },
       "sample": [
         {
           "text": "main",
@@ -188,6 +200,9 @@
     {
       "id": "conflict",
       "description": "Merge conflicts: the number of conflicted files in red.",
+      "when": {
+        "git": "conflict"
+      },
       "sample": [
         {
           "text": "main",
@@ -236,6 +251,11 @@
     {
       "id": "hidden",
       "description": "Not inside a git repository, or the terminal is too narrow.",
+      "sample": []
+    },
+    {
+      "id": "none",
+      "description": "Not inside a git repository.",
       "sample": []
     }
   ]
